@@ -2,6 +2,7 @@ import json
 from django.http import JsonResponse
 from .models import Book, Loan, Member
 from django.views.decorators.csrf import csrf_exempt
+from django.contrib.auth import authenticate, login
 
 
 def book_list(request):
@@ -21,10 +22,13 @@ def borrow_book(request):
     if request.method != "POST":
         return JsonResponse({"error": "Use POST"}, status=405)
 
+    if not request.user.is_authenticated:
+        return JsonResponse({"error": "Authentication required"}, status=401)
+
     data = json.loads(request.body)
 
     try:
-        member = Member.objects.get(id=data["member_id"])
+        member = Member.objects.get(email=request.user.email)
         book = Book.objects.get(id=data["book_id"])
 
     except (Member.DoesNotExist, Book.DoesNotExist):
@@ -39,3 +43,15 @@ def borrow_book(request):
     book.save()
 
     return JsonResponse({"message": "Book borrowed successfully"}, status=201)
+
+@csrf_exempt
+def login_view(request):
+    if request.method != "POST":
+        return JsonResponse({"error": "Use POST"}, status=405)
+
+    data = json.loads(request.body)
+    user = authenticate(request, username=data["username"], password=data["password"])
+    if user is None:
+        return JsonResponse({"error": "Wrong username or password"}, status=401)
+    login(request, user)
+    return JsonResponse({"message": "Logged in", "username": user.username, "is_staff": user.is_staff})
