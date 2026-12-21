@@ -9,3 +9,10 @@ class Book(models.Model):
 
     def __str__(self):
         return self.title            # The name the admin shows for each row: the class name
+
+class Member(models.Model):
+    name = models.CharField(max_length=100)
+    email = models.EmailField(unique=True)
+
+    def __str__(self):
+        return self.name
