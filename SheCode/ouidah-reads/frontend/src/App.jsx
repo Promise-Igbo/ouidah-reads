@@ -62,6 +62,14 @@ function App() {
     });
   }
 
+  useEffect(() => {
+    if (user && user.is_staff) {
+      fetch("http://localhost:8000/api/loans/", { credentials: "include"})
+        .then((res) => res.json())
+        .then((data) => setLoans(data.loans || []))
+    }
+  }, [user, refresh]);
+
   if (loading) return <p>Loading books...</p>;
 
   if (error) return <p>{error}</p>;
@@ -112,6 +120,21 @@ function App() {
             )}
           </div>
         ))
+      )}
+      {user && user.is_staff && (
+        <div>
+          <h2>Borrowed Books</h2>
+
+          {loans.length === 0 ? (
+            <p>No borrowed books yet.</p>
+          ) : (
+            loans.map((loan) => (
+              <p key={loan.id}>
+                {loan.member__name} - {loan.book__title}
+              </p>
+            ))
+          )}
+        </div>
       )}
     </div>
   );
