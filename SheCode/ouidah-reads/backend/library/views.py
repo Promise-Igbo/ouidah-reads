@@ -1,5 +1,6 @@
+import json
 from django.http import JsonResponse
-from .models import Book, Member
+from .models import Book, Loan, Member
 
 
 def book_list(request):
@@ -13,3 +14,26 @@ def available_book_list(request):
 def member_list(request):
     members = list(Member.objects.values())
     return JsonResponse({"members": members})
+
+def add_book(request):
+    if request.method != "POST":
+        return JsonResponse({"error": "Use POST"}, status=405)
+
+    data = json.loads(request.body)
+
+    try:
+        member = Member.objects.get(id=data["member_id"])
+        book = Book.objects.get(id=data["book_id"])
+
+    except (Member.DoesNotExist, Book.DoesNotExist):
+        return JsonResponse({"error": "Member or book not found"}, status=404)
+
+    if not book.available:
+        return JsonResponse({"error": "This book is currently on loan"}, status=400)
+
+    Loan.objects.create(member=member, book=book)
+
+    book.available = False
+    book.save()
+
+    return JsonResponse({"message": "Book borrowed successfully"}, status=201)
