@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 
-const MEMBER_ID = 1;
+// const MEMBER_ID = 1;
 
 function App() {
   const [books, setBooks] = useState([]);
@@ -8,6 +8,11 @@ function App() {
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
   const [refresh, setRefresh] = useState(0);
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
+  const [user, setUser] = useState(null);
+  const [loans, setLoans] = useState([]);
+
 
 
   useEffect(() => {
@@ -29,8 +34,9 @@ function App() {
   function bookBorrow(bookId) {
     fetch("http://localhost:8000/api/book/borrow/", {
       method: "POST",
+      credentials: "include",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({  member_id: MEMBER_ID,book_id: bookId  }),
+      body: JSON.stringify({  book_id: bookId  }),
     })
       .then((res) => res.json())
       .then((data) => {
@@ -38,6 +44,24 @@ function App() {
         setRefresh(refresh + 1);
       })
     }
+
+  function handleLogin(e) {
+    e.preventDefault();
+    fetch("http://localhost:8000/api/login/", {
+      method: "POST",
+      credentials: "include",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ username, password }),
+    })
+      .then((res) => res.json())
+      .then((data) => {
+        if (data.username) {
+          setUser(data);
+        }
+        setMessage(data.message || data.error);
+    });
+  }
+
   if (loading) return <p>Loading books...</p>;
 
   if (error) return <p>{error}</p>;
@@ -47,6 +71,27 @@ function App() {
       <h1>Ouidah Reads Library</h1>
 
       {message && <p>{message}</p>}
+
+      {user ? (
+        <p>Logged in as {user.username}</p>
+      ) : (
+        <form onSubmit={handleLogin}>
+          <input
+            placeholder="Username"
+            value={username}
+            onChange={(e) => setUsername(e.target.value)}
+          />
+
+          <input
+            type="password"
+            placeholder="Password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+          />
+
+          <button type="submit">Log in</button>
+        </form>
+      )}
 
       {books.length === 0 ? (
         <p>No books in the library yet.</p>
