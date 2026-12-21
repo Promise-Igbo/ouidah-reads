@@ -1,6 +1,7 @@
 import json
 from django.http import JsonResponse
 from .models import Book, Loan, Member
+from django.views.decorators.csrf import csrf_exempt
 
 
 def book_list(request):
@@ -15,6 +16,7 @@ def member_list(request):
     members = list(Member.objects.values())
     return JsonResponse({"members": members})
 
+@csrf_exempt
 def borrow_book(request):
     if request.method != "POST":
         return JsonResponse({"error": "Use POST"}, status=405)
