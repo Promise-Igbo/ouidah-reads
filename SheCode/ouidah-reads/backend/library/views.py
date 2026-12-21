@@ -15,7 +15,7 @@ def member_list(request):
     members = list(Member.objects.values())
     return JsonResponse({"members": members})
 
-def add_book(request):
+def borrow_book(request):
     if request.method != "POST":
         return JsonResponse({"error": "Use POST"}, status=405)
 
