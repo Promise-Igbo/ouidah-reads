@@ -55,3 +55,10 @@ def login_view(request):
         return JsonResponse({"error": "Wrong username or password"}, status=401)
     login(request, user)
     return JsonResponse({"message": "Logged in", "username": user.username, "is_staff": user.is_staff})
+
+def loans_list(request):
+    if not request.user.is_staff:
+        return JsonResponse({"error": "Staff only"}, status=403)
+
+    loans = list(Loan.objects.values("id", "member__name", "book__title", "borrowed_at"))
+    return JsonResponse({"loans": loans})
