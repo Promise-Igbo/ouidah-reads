@@ -60,5 +60,5 @@ def loans_list(request):
     if not request.user.is_staff:
         return JsonResponse({"error": "Staff only"}, status=403)
 
-    loans = list(Loan.objects.values("id", "member__name", "book__title", "borrowed_at"))
+    loans = list(Loan.objects.values("id", "member__name", "book__title", "loan_date"))
     return JsonResponse({"loans": loans})
