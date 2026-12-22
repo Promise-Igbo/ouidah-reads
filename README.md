@@ -1,3 +1,4 @@
+```bash
 ## How to run the backend
 cd ouidah-reads
 cd backend
@@ -9,8 +10,12 @@ cd frontend
 npm install
 npm run dev
 
-## A video of the app working
-<video controls src="Video of Oudiah reads app.mp4" title="Title"></video>
+
+## 🎥 Project Demo
+Click the link below to watch a demonstration of the Ouidah Reads application.
+
+[**▶️ Watch Ouidah Reads Demo on Google Drive**](https://drive.google.com/file/d/1Zk8UNv9LtKZYTT-F40jHniRqBnqUaUmZ/view?usp=sharing)
+
 
 ## My AI prompt for my test
 you are a senior developer and i am a begineer learning react and djano. write one test in my app's tests.py : borrowing a book that is already on 
