@@ -1,42 +1,24 @@
 ## How to run the backend
 cd ouidah-reads
 cd backend
-python -m venv venv
-For Windows: venv\Scripts\activate
-For Mac or linux: source venv/bin/activate
-
-# Install Django
-pip install django django-cors-headers
-
-# Create Django project and start it
-django-admin startproject config .
 python manage.py runserver
 
 ## How to run frontend
-# Create a react app
-npm create vite@latest frontend
-
-# Choose
-React
-JavaScript
-ESLint
-No
-No
-
-
-# Install and start react
+cd ouidah-reads
 cd frontend
 npm install
 npm run dev
 
-## Create the app
-# On the backend
-cd backend
-python manage.py startapp library
+## A video of the app working
+<video controls src="Video of Oudiah reads app.mp4" title="Title"></video>
 
-## To create the table in the database
-python manage.py makemigrations
-python manage.py migrate
+## My AI prompt for my test
+you are a senior developer and i am a begineer learning react and djano. write one test in my app's tests.py : borrowing a book that is already on 
+loan gives status 400 and the message “This book is already on loan”. Check the test, run 
+python manage.py test , and see OK. Then change the expected number, see it fail, and 
+change it back. Do not add any extra test, just one, make it precise and short. Any area of improvement and be listed
 
-# Create an admin superuser
-python manage.py createsuperuser
+## what AI got wrong that you changed
+I wouldn't say AI got things wrong.
+I tested for "self.book.available = False" ->> ok (400)
+and "self.book.available = True" ->> Failed (201)

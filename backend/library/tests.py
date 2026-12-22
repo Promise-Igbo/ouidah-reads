@@ -16,8 +16,8 @@ class BorrowBookTests(TestCase):
         Member.objects.create(name="Leah Obi", email="leah@example.com")
 
         # Create an available book
-        self.book = Book.objects.create(title="Things Fall Apart",
-            author="Chinua Achebe", available=True)
+        self.book = Book.objects.create(title="Progression",
+            author="Promise", available=True)
 
         # Log in the test user
         self.client.login(username="Leah", password="Pulse1234!")
